@@ -47,13 +47,13 @@ class Calculate
         double windSpeed;
         double wct;
 
-        // Read temperature.
+        // Read and validate temperature.
         Console.Write("Ange temperatur i Celsius: ");
-        temperature = double.Parse(Console.ReadLine()!);
 
-        // Read wind speed.
-        Console.Write("Ange vindhastighet: ");
-        windSpeed = double.Parse(Console.ReadLine()!);
+        while (!double.TryParse(Console.ReadLine(), out temperature))
+        {
+            Console.Write("Ogiltig temperatur. Försök igen: ");
+        }
 
         // Select wind speed unit.
         Console.WriteLine("\n1. km/h");
@@ -62,17 +62,43 @@ class Calculate
 
         string? unit = Console.ReadLine();
 
+        // Validate the selected unit.
+        while (unit != "1" && unit != "2")
+        {
+            Console.Write("Ogiltig enhet. Välj 1 eller 2: ");
+            unit = Console.ReadLine();
+        }
+
+        // Display the selected unit.
+        if (unit == "1")
+        {
+            Console.Write("Ange vindhastighet i km/h: ");
+        }
+        else
+        {
+            Console.Write("Ange vindhastighet i m/s: ");
+        }
+
+        // Read and validate wind speed.
+        while (!double.TryParse(Console.ReadLine(), out windSpeed)
+               || windSpeed < 0)
+        {
+            Console.Write("Ogiltig vindhastighet. Försök igen: ");
+        }
+
         // Convert m/s to km/h.
         if (unit == "2")
         {
             windSpeed = windSpeed * 3.6;
         }
-        // DEBUG: Breakpoint on the line below.
+
+        // DEBUG (part 2): Breakpoint on the line below.
         // Test values: temperature = -10 °C, windSpeed = 5 m/s.
         // Before Step Over: windSpeed = 18, wct = 0.
         // After Step Over: wct = -17.446593255601641.
         // Reflection: I could verify that the wind speed was
         // converted to km/h before the WCT calculation.
+
         // Calculate Wind Chill Temperature.
         wct = 13.12 + 0.6215 * temperature
             - 11.37 * Math.Pow(windSpeed, 0.16)
