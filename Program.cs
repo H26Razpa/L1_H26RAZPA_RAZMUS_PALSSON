@@ -42,20 +42,33 @@ class Calculate
 {
     public static void CalculateWindChill()
     {
-        // Variables for temperature and wind speed.
+        // Declare variables.
         double temperature;
         double windSpeed;
 
-        // Reads and converts the temperature to a double.
+        // Read temperature.
         Console.Write("Ange temperatur i Celsius: ");
         temperature = double.Parse(Console.ReadLine()!);
 
-        // Reads and converts the wind speed to a double.
+        // Read wind speed.
         Console.Write("Ange vindhastighet: ");
         windSpeed = double.Parse(Console.ReadLine()!);
 
-        // Displays the entered values.
-        Console.WriteLine($"Temperatur: {temperature} °C");
-        Console.WriteLine($"Vindhastighet: {windSpeed}");
+        // Select wind speed unit.
+        Console.WriteLine("\n1. km/h");
+        Console.WriteLine("2. m/s");
+        Console.Write("Välj enhet: ");
+
+        string? unit = Console.ReadLine();
+
+        // Convert m/s to km/h.
+        if (unit == "2")
+        {
+            windSpeed = windSpeed * 3.6;
+        }
+
+        // Display the values.
+        Console.WriteLine($"\nTemperatur: {temperature} °C");
+        Console.WriteLine($"Vindhastighet: {windSpeed} km/h");
     }
 }
