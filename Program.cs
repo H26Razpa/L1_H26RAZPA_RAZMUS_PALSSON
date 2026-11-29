@@ -45,6 +45,7 @@ class Calculate
         // Declare variables.
         double temperature;
         double windSpeed;
+        double wct;
 
         // Read temperature.
         Console.Write("Ange temperatur i Celsius: ");
@@ -67,8 +68,15 @@ class Calculate
             windSpeed = windSpeed * 3.6;
         }
 
-        // Display the values.
-        Console.WriteLine($"\nTemperatur: {temperature} °C");
-        Console.WriteLine($"Vindhastighet: {windSpeed} km/h");
+        // Calculate Wind Chill Temperature.
+        wct = 13.12 + 0.6215 * temperature
+            - 11.37 * Math.Pow(windSpeed, 0.16)
+            + 0.3965 * temperature * Math.Pow(windSpeed, 0.16);
+
+        // Display results.
+        Console.WriteLine("\n=== RESULTAT ===");
+        Console.WriteLine($"Temperatur: {temperature} °C");
+        Console.WriteLine($"Vindhastighet: {windSpeed:F1} km/h");
+        Console.WriteLine($"Wind chill-faktorn är {wct:F1} grader.");
     }
 }
