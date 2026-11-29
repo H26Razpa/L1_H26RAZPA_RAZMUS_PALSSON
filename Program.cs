@@ -40,9 +40,22 @@ class Program
 
 class Calculate
 {
-    // Handles the Wind Chill calculation.
     public static void CalculateWindChill()
     {
-        Console.WriteLine("Beräkning av Wind Chill");
+        // Variables for temperature and wind speed.
+        double temperature;
+        double windSpeed;
+
+        // Reads and converts the temperature to a double.
+        Console.Write("Ange temperatur i Celsius: ");
+        temperature = double.Parse(Console.ReadLine()!);
+
+        // Reads and converts the wind speed to a double.
+        Console.Write("Ange vindhastighet: ");
+        windSpeed = double.Parse(Console.ReadLine()!);
+
+        // Displays the entered values.
+        Console.WriteLine($"Temperatur: {temperature} °C");
+        Console.WriteLine($"Vindhastighet: {windSpeed}");
     }
 }
