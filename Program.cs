@@ -67,7 +67,12 @@ class Calculate
         {
             windSpeed = windSpeed * 3.6;
         }
-
+        // DEBUG: Breakpoint on the line below.
+        // Test values: temperature = -10 °C, windSpeed = 5 m/s.
+        // Before Step Over: windSpeed = 18, wct = 0.
+        // After Step Over: wct = -17.446593255601641.
+        // Reflection: I could verify that the wind speed was
+        // converted to km/h before the WCT calculation.
         // Calculate Wind Chill Temperature.
         wct = 13.12 + 0.6215 * temperature
             - 11.37 * Math.Pow(windSpeed, 0.16)
@@ -78,5 +83,24 @@ class Calculate
         Console.WriteLine($"Temperatur: {temperature} °C");
         Console.WriteLine($"Vindhastighet: {windSpeed:F1} km/h");
         Console.WriteLine($"Wind chill-faktorn är {wct:F1} grader.");
+
+        // Classify the WCT value.
+        if (wct > -25)
+        {
+            Console.WriteLine("Kallt");
+        }
+        else if (wct >= -35)
+        {
+            Console.WriteLine("Mycket kallt");
+        }
+        else if (wct >= -60)
+        {
+            Console.WriteLine("Risk för frostskada");
+        }
+        else
+        {
+            Console.WriteLine("Stor risk för frostskada");
+        }
     }
 }
+
